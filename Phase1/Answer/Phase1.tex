@@ -1,0 +1,603 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Cleese Assignment (For Students)
+% LaTeX Template
+% Version 2.0 (27/5/2018)
+%
+% This template originates from:
+% http://www.LaTeXTemplates.com
+%
+% Author:
+% Vel (vel@LaTeXTemplates.com)
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+\RequirePackage[2020-04-11]{latexrelease}
+\documentclass[11pt]{article}
+\usepackage{float}
+
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=gray!50,angle=45,scale=2.5,xpos=-5,ypos=-5]{Phase 1}
+
+\input{structure.tex} % Include the file specifying the document structure and custom commands
+
+%----------------------------------------------------------------------------------------
+%	ASSIGNMENT INFORMATION
+%----------------------------------------------------------------------------------------
+
+% Required
+\newcommand{\assignmentQuestionName}{Question} % The word to be used as a prefix to question numbers; example alternatives: Problem, Exercise
+\newcommand{\assignmentClass}{Engineering Probability and Statistics(Taught by Dr.Yassaee)\\Phase 1} % Course (Lecturer)\\Assignment (Due date)
+\newcommand{\assignmentTitle}{} % Assignment title or name
+\newcommand{\assignmentAuthorName}{Ali Soltani\\MohammadOjagh kazzazi\\majid ebrahimi\\amin zamani} % Student name\\Student number
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\assignmentSection{Part 6}
+
+\questiontext{theory question 1}
+
+%-------------------------------------------------------------
+\answer{\begin{center}
+		In each cluster, all people have the same taste in movies and  by  definition of Adjacency matrix,
+		all people in each cluster have mane in the graph.\\
+		so if person i and j are in the same cluster,  $A_{i,j} = 1$ and otherwise $A_{i,j} = 0$.
+		
+\end{center}}
+
+
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 2
+%----------------------------------------------------------------------------------------
+
+
+\questiontext{theory question 2 }
+
+%-------------------------------------------------------------
+\answer{\begin{center}
+		We define the adjacency matrix as if person (i,j) are in clusters 1,2,...,x and both of them are not in the clusters 1,2,...,y  ,then $A_{i,j} = x+y$.
+		wich $x,y \in \{0,1,...,m\}$ and $x+y \in \{0,1,...,m\}$ which m is the number of clusters\\
+		The bigger "x+y" is, the stronger the taste in the movies.
+		
+		
+\end{center}}
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 3 
+%----------------------------------------------------------------------------------------
+
+\questiontext{theory question 3}
+
+%-------------------------------------------------------------
+\answer{\begin{center}
+		by knowing that all $c_i$ are independent for  $i \in \{0,1,...,M\}$ we can conclude that : \\
+		$P(\cup_{i=1}^{Z} c_i) = 1 - P'( \cap_{i=1}^{Z}c_i)  =  1 -  \prod_{i=1}^{Z} P'(c_i)$ \\ 
+		$\Rightarrow$ $P(\cup_{i=1}^{Z} c_i) = 1 - \prod_{i=1}^{Z}(1 - P(c_i))$ \\ 
+		and by this we can conclude when two person are in more common clusters , then the number of "Z" in above equation increases, so P is getting larger. and Intuitively we can see if two people are in more clusters , then the variety of movies that they like increases and obviously  they have More common taste in movies.\\
+		weakness of this model is that everybody in same cluster should have same interest in movies while maybe person A and B  are in 10 clusters and have just one common cluster so same interest between these two is low and we can't decide with determination about draw an edge between these two in the graph .
+		
+\end{center}}
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 4
+%----------------------------------------------------------------------------------------
+
+\questiontext{theory question 4}
+
+%-------------------------------------------------------------
+\answer{
+	we know that i : $P_{uv}(c_{i}) = 1 - e^{-F_{uc_{i}} \cdot F_{vc_{i}}} $ and ii:   $P = 1-P'$ and iii $(\cup{P})' = \cap{P'} $ when p's are independent\\
+	and we can conclude by (i) that iiii :  $P'_{uv}(c_{i}) = e^{-F_{uc_{i}} \cdot F_{vc_{i}}} $\\
+	and we can define $P_{uv} =\cup_{i=1}^{C}  P_{uv}(c_{i})$ \\ 
+	so by (ii) we can  conclude that :  $P_{uv} = 1-  ( \cup_{i=1}^{C} P_{uv}(c_{i}))' \Rightarrow$ by (iii) : 
+	$P_{uv}  = 1-  ( \cap_{i=1}^{C} P'_{uv}(c_{i})) $ $=  1-  ( \prod_{i=1}^{C} P'_{uv}(c_{i}))$\\
+	so by (iiii) :$ P_{uv} = 1 -\prod_{i=1}^{C} e^{-F_{uc_{i}} \cdot F_{vc_{i}}} $ $=1- e^{ \sum_{i=1}^{C}-F_{uc_{i}} \cdot F_{vc_{i}}} $\\
+	and by this display , we can see if u and v are in  more common clusters , then the probability of that u and v have same taste in movies increases.
+	
+}
+
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 5
+%----------------------------------------------------------------------------------------
+
+\questiontext{theory question 5}
+
+%-------------------------------------------------------------
+\answer{\begin{center}
+		accordinf to "theory question 4" we know that $ P_{uv}  =1- e^{ \sum_{i=1}^{C}-F_{uc_{i}} \cdot F_{vc_{i}}} $\\
+		so we know that :  $ P'_{uv}  = e^{ \sum_{i=1}^{C}-F_{uc_{i}} *F_{vc_{i}}} $\\
+		and also we know $A_{uv}  \in \{0,1\}$ and $A_{uv} = A_{vu} $\\\end{center}
+	$\Rightarrow P[ A | F ] = P [ A_{uv} =1 | F] \cdot P [ A_{uv} = 0 | F]   $ (because entries of a adjacency matrix are independent) \\
+	$\Rightarrow  P[ A | F ] = \prod(e^{ \sum_{i=1}^{C}-F_{uc_{i}} *F_{vc_{i}}}) \cdot   \prod(1 - e^{ \sum_{i=1}^{C}-F_{uc_{i}} \cdot F_{vc_{i}}})$\\
+	By taking the logarithm of both sides we can find the log-likelihood function \\
+	$\Rightarrow$ $ L(F) = \sum(\sum_{i=1}^{C}-F_{uc_{i}} \cdot F_{vc_{i}})+ \sum{ln(1 - e^{ \sum_{i=1}^{C}-F_{uc_{i}} \cdot F_{vc_{i}}})}$\\
+	
+}
+
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 6
+%----------------------------------------------------------------------------------------
+
+\questiontext{theory question 6}
+
+%-------------------------------------------------------------
+\answer{\begin{center}
+		What this algorithm- that is calculating the partial derivative of l(F)  for every cluster-is actually doing is that it assumes that the only variable is just that cluster, and then calculates the maximum. Then moves to the next cluster. So when you’re calculating max for next cluster, you are assured that you are finding the maximum amount among those which are maximum amounts when you see first cluster as your variable. In other worlds, you have C freedom degree and you are decreasing each one of them by derivation. So when you do the derivation C times, you find the absolute maximum.
+\end{center}}
+
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 7 {1- e^{ \sum_{i=1}^{C}-F_{uc_{i}} \cdot F_{vc_{i}}}}
+%----------------------------------------------------------------------------------------
+
+\questiontext{theory question 7}
+
+%-------------------------------------------------------------
+\answer{\begin{center}
+		we know that $\frac{\partial L(F)}  {\partial F_{u,C_x}}= \frac{\partial  (\sum(\sum_{i=1}^{C}-F_{uc_{i}} \cdot F_{vc_{i}})+ \sum{ln(1 - e^{ \sum_{i=1}^{C}-F_{uc_{i}} \cdot F_{vc_{i}}})})}{\partial  F_{u,C_x}}$\\
+		
+		
+		$\Rightarrow   \frac{\partial L(F)}  {\partial F_{u,C_x}}=  \frac{\partial  (\sum(\sum_{i=1}^{C}-F_{uc_{i}} \cdot F_{vc_{i}}))} {\partial  F_{u,C_x}} +   \frac{\partial \sum{ln(1 - e^{ \sum_{i=1}^{C}-F_{uc_{i}} \cdot F_{vc_{i}}})}} {\partial  F_{u,C_x}}$\\
+		
+		$\Rightarrow   \frac{\partial L(F)}  {\partial F_{u,C_x}} =  \sum ( -F_{vC_x}) +  \sum(\frac { F_{vC_x} \cdot e^{ \sum_{i=1}^{C} -F_{uc_i} *F_{vc_i}}} {1- e^{ \sum_{i=1}^{C}-F_{uc_{i}} \cdot F_{vc_{i}}}})$\\
+		
+		so we can find the said gradient by its definition :\\
+		
+		$ \nabla_{F_{u,:}} L(F) = [\frac{\partial L(F)}  {\partial F_{u,1}} ,  \frac{\partial L(F)}  {\partial F_{u,2}} ,  \frac{\partial L(F)}  {\partial F_{u,3}} , .... ,\frac{\partial L(F)}  {\partial F_{u,C}} ]$
+		
+		
+\end{center}}
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 8
+%----------------------------------------------------------------------------------------
+
+\questiontext{theory question 8}
+
+%-------------------------------------------------------------
+\answer{\begin{center}
+		
+\end{center}}
+
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\assignmentSection{simulations}
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 9
+%----------------------------------------------------------------------------------------
+
+
+\questiontext{simulation question 1}
+
+\answer{
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.25,angle=0]{Fig/p1_1.png}
+		\caption{outputs} 
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.25,angle=0]{Fig/p1_2.png}
+		\caption{outputs} 
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.25,angle=0]{Fig/p1_3.png}
+		\caption{outputs} 
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.25,angle=0]{Fig/p1_4.png}
+		\caption{outputs} 
+	\end{figure}
+}
+
+\questiontext{theory question 9}
+
+%-------------------------------------------------------------
+\answer{
+	Before studying matrix A, Define matrix $T \in\ R^{n \times n} $ as : 
+	\begin{center}
+		$T_{i,j}$ = 
+		$\left\{\begin{tabular}{l}
+			1  $ \;\;\; z_i = z_j$\\
+			0    $\; \;\;z_i \neq z_j$
+		\end{tabular}\right.$
+		
+	\end{center}
+	
+	Showing if two men are sitting at the same table.\\
+	In following questions, we assume that z vector is as given in question sheet. So, the T matrix will be as the matrix below:
+	$	 \setcounter{MaxMatrixCols}{20}$
+	$$
+	T_{15 \times 15} = \begin{bmatrix}  
+		1 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 1 & 1 & 0 & 0 & 0 & 1 \\
+		0 & 1 & 0 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 0 \\
+		0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0 \\
+		0 & 1 & 0 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 0 \\
+		1 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 1 & 1 & 0 & 0 & 0 & 1 \\
+		0 & 1 & 0 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 0 \\
+		0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0 \\
+		0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0 \\
+		0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0 \\
+		1 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 1 & 1 & 0 & 0 & 0 & 1 \\
+		1 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 1 & 1 & 0 & 0 & 0 & 1 \\
+		0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 0 & 0 & 0 \\
+		0 & 1 & 0 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 0 \\
+		0 & 1 & 0 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 0 \\
+		1 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 1 & 1 & 0 & 0 & 0 & 1
+	\end{bmatrix}
+	\quad
+	$$
+	
+	Also, matrix Q will be as:
+	$$
+	Q_{3 \times 3} = \begin{bmatrix}  
+		0.6 & 0.1 & 0.1\\
+		0.1 & 0.6 & 0.1\\
+		0.1 & 0.1 & 0.6
+	\end{bmatrix}
+	\quad
+	$$
+	
+	
+	And now, for $A_{i,j}$ we can assume:
+	\begin{center}
+		$A_{i,j}$ = 
+		$ \left\{\begin{tabular}{l}
+			1  $ \;\;\; p_f$\\
+			0    $\; \;\; 1-p_j$
+		\end{tabular}\right.$
+	\end{center}
+	
+	Which $p_f$ is probability of two being friends, and is calculated:
+	\begin{center}
+		$p_f = p_{f | T_{i,j=1}}  \times p_{T_{i,j=1}}  + p_{f | T_{i,j=0}}   \times p_{T_{i,j=0}}$
+	\end{center}
+	That $p_{f | T_{i,j=1}} = 0.6$ and $ p_{f | T_{i,j=0}} = 0.1$\\\\
+	Also, the fact that matrix T is given, indicates that we have assurance in value of 
+	$T_{i,j}$ , means that $p_{T_{i,j}=1} = 1$ or vice versa.\\
+	So in conclusion : 
+	
+	\begin{center}
+		$$A_{i,j} =  \left\{\begin{tabular}{l}
+			Ber(0.6)  $ \;\;\; T_{i,j} = 1$\\
+			Ber(0.1)   $\; \;\; T_{i,j} = 0$
+		\end{tabular}\right.$$
+	\end{center}
+	
+	
+}
+
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 2.              
+%----------------------------------------------------------------------------------------
+
+
+\questiontext{theory question 10 }
+
+%-------------------------------------------------------------
+\answer{
+	For parameters on the main diagonal we have:
+	\begin{center}
+		$T_{i,j} = 1 \to p_f =  p_{f | T_{i,j=1}}  \times 1 = 0.6$
+	\end{center}
+	
+	As we can be assured anyone is a friend with himself, $p_f=1$ but the matrix does not follow that. 
+	But for independency of  $A_{i,j}  \& A_{j,i}$ , we can assume that if a person is friend with another one, 
+	the other one consider him a friend too.\\
+	So  $A_{i,j}  \& A_{j,i}$ are not independent. As it is given by the matrix. So except the main diagonal, the A matrix numbers are valid.
+}
+
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 3 
+%----------------------------------------------------------------------------------------
+
+\questiontext{theory question 11}
+
+%-------------------------------------------------------------
+\answer{
+	Judging by the matrix A , we can approach the problem by examining T matrix arrays independency. As for matrix T, we can assume that there are two freedom degrees. One is to be on which table, and then, to be which person in each table.\\
+	As for matrix A, the same degrees stay legit, also one other degree becomes valid and that is the probability of being friend. Given above facts, the only limiter of independency is the symmetry around the main diagonal of matrix (which indicates the concept that being a friend is both ways.)\\
+	With the explanations above given, independent arrays are main diagonal and the up-right triangle (or down-left one).\\
+	So their number is  $\frac{n(n+1)}{2}$ .
+}
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 4
+%----------------------------------------------------------------------------------------
+
+\questiontext{theory question 12}
+
+%-------------------------------------------------------------
+\answer{
+	As a result of matrix A’s arrays independency, we can assume:
+	\begin{center}
+		$L_z = P_{[A|Z]} =  P_{[A_{11}|Z]} P_{[A_{12}|Z]} P_{[A_{13}|Z]}  ..... P_{[A_{nn}|Z]}$
+	\end{center}
+	But as discussed in previous question, not all arrays are independent. In fact, the independent arrays are in main diagonal and one of the triangles it separates from other one. So for $L_z$ we can assume:
+	\begin{center}
+		$L_z = P_{[A|Z]} =  \prod_{i=1}^j   \prod_{j=1}^n P_{[A_{ij}|Z]}$
+	\end{center}
+	
+	Which gives us a double product on the lower triangle of matrix plus the main diagonal.\\
+	And as $P_{[A_{ij}|Z]}$ we can put the equation from question 9. Because matrix T is a resemblance of vector Z.
+	
+}
+
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 5
+%----------------------------------------------------------------------------------------
+
+\questiontext{theory question 13}
+
+%-------------------------------------------------------------
+\answer{\begin{center}
+		$l_z = log(L_z) = log\left (\prod_{i=1}^j   \prod_{j=1}^n P_{[A_{ij}|Z]} \right ) = \sum_{i=1}^j   \sum_{j=1}^n log(P_{[A_{ij}|Z]})$
+	\end{center}
+	As discussed, $P_{[A_{ij}|Z]}$  can be rewritten by equation from question 9 .
+}
+
+
+\questiontext{Simulation Question 2}
+
+\answer{
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.8,angle=0]{Fig/SQ2.png}
+		\caption{for different} \label{fig:Q5}
+	\end{figure}
+}
+
+\questiontext{Simulation Question 4}
+
+\answer{
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.8,angle=0]{Fig/SQ3.png}
+		\caption{for different} \label{fig:Q5}
+	\end{figure}
+}
+
+\questiontext{Simulation Question 5}
+
+\answer{
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.8,angle=0]{Fig/SQ4.png}
+		\caption{for different} \label{fig:Q5}
+	\end{figure}
+}
+
+\questiontext{Simulation Question 6}
+
+\answer{
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.8,angle=0]{Fig/SQ5.png}
+		\caption{for different} \label{fig:Q5}
+	\end{figure}
+}
+
+\questiontext{Simulation Question 7}
+
+\answer{
+	\begin{figure}[H]
+		\centering
+		\includegraphics[scale=0.8,angle=0]{Fig/SQ6.png}
+		\caption{for different} \label{fig:Q5}
+	\end{figure}
+}
+
+\questiontext{Theory Question 36}
+
+\answer{
+	As we know that the choosing process is Uniform , and we have "d(i)" branch ,\\
+	 so the probability is : $P_{i,j}=\frac{1}{d(i)}$ (for each j)
+}
+
+\questiontext{Theory Question 37}
+
+\answer{
+	For matrix P we know that the value of each row is equal and the value of each row is $P_{i,j}=\frac{A_{i,j}}{d(i)}$ .\\\\
+	$P=\begin{bmatrix}
+		\frac{A_{1,1}}{d(1)} & \frac{A_{1,2}}{d(1)} & ... & \frac{A_{1,n}}{d(1)}\\
+		\frac{A_{2,1}}{d(2)} & \frac{A_{2,2}}{d(2)} & ... & \frac{A_{2,n}}{d(2)}\\
+		. & .& . & .\\
+		. & .& . & .\\
+		. & .& . & .\\
+		\frac{A_{n,1}}{d(n)} & \frac{A_{n,2}}{d(n)} & ... & \frac{A_{n,n}}{d(n)}
+	\end{bmatrix}$\\\\\\
+	On the other hand matrix D is diagonal matrix that : $D_{i,i}=d(i) $ $,$ $D_{i,j}=0 (j\neq i)$\\\\
+	$D=\begin{bmatrix}
+		d(1) & 0 & ... & 0\\
+		0 & d(2) & ... & 0\\
+		. & .& . & .\\
+		. & .& . & .\\
+		. & .& . & .\\
+		0 & 0 & ... & d(n)
+	\end{bmatrix}$\\\\\\
+	And also A is adjacency matrix!\\
+	know by using element wise method we can see : $A\times D = 1_n$ $ ./ P $\\\\
+	As we see : \\\\\\
+	$1_n=\begin{bmatrix}
+		1 &1 & ... & 1\\
+		1 & 1 & ... & 1\\
+		. & .& . & .\\
+		. & .& . & .\\
+		. & .& . & .\\
+		1 & 1 & ... & 1
+	\end{bmatrix} \Longrightarrow
+	1_n $ $./ P = \begin{bmatrix}
+		d(1) & d(1) & ... & d(1)\\
+		d(2) & d(2) & ... & d(2)\\
+		. & .& . & .\\
+		. & .& . & .\\
+		. & .& . & .\\
+		d(n) & d(n) & ... & d(n)
+	\end{bmatrix} $\\\\\\
+After all we have :\\
+$P = 1_n $ $./(A\times D) $\\
+(notice : if $(A\times D)_{i,j}=0$  , we set $P_{i,j}=0$)
+}
+
+\questiontext{Theory Question 38}
+
+\answer{
+$	P^2=P\times P =\begin{bmatrix}
+		P_{1,1} & P_{1,2} & ... & P_{1,n}\\
+		P_{2,1} & P_{2,2} & ... & P_{2,n}\\
+		. & .& . & .\\
+		. & .& . & .\\
+		. & .& . & .\\
+		P_{n,1} &P_{n,2} & ... & P_{n,n}
+	\end{bmatrix} \times \begin{bmatrix}
+	P_{1,1} & P_{1,2} & ... & P_{1,n}\\
+	P_{2,1} & P_{2,2} & ... & P_{2,n}\\
+	. & .& . & .\\
+	. & .& . & .\\
+	. & .& . & .\\
+	P_{n,1} &P_{n,2} & ... & P_{n,n}
+\end{bmatrix}$\\\\\\
+As we see : \\\\\\
+$[P^2]_{i,j}=\begin{bmatrix}
+	P_{i,1} & P_{i,2} & ... & P_{i,n} 
+\end{bmatrix} \times \begin{bmatrix}
+P_{1,j}\\
+P_{2,j}\\
+. \\
+. \\
+. \\
+P_{n,j} 
+\end{bmatrix} = \sum_{k=1}^{n} P_{i,k}\times P_{k,j}$\\\\
+As we see $[P^2]_{i,j}$ show us the probability of going from node $i$ to node $j$ in 2 steps , first we go from node $i$ to $k$ and then from node $k$ to $j$ .\\
+So $P^2$ is 2 step transition matrix.
+}
+
+\questiontext{Theory Question 39}
+
+\answer{
+	By looking at previous part we can figure out :\\\\
+	$[P^{(t)}]_{i,j}=\begin{bmatrix}
+		P^{t-1}_{i,1} & P^{t-1}_{i,2} & ... & P^{t-1}_{i,n} 
+	\end{bmatrix} \times \begin{bmatrix}
+		P_{1,j}\\
+		P_{2,j}\\
+		. \\
+		. \\
+		. \\
+		P_{n,j} 
+	\end{bmatrix}  $\\\\
+(note : $[P^{(t)}]_{i,j}$ is probability of going from node $i$ to node $j$ in $t$ steps)\\\\
+With recursive relation we can see : \\\\\\
+$[P^{(t)}]_{i,j}= \sum_{k_1=1}^{n} \sum_{k_2=1}^{n} ... \sum_{k_{n-1}=1}^{n} P_{i,k_1}\times P_{k_1,k_2} \times ... \times P_{k_{t-1},j}$
+}
+
+\questiontext{Theory Question 40}
+
+\answer{
+	We know that the number of ways from node $i$ to node $j$ is equal to number of ways from node $j$ to node $i$ .\\\\
+	But by using the formula of previous part ,\\\\
+	 $[P^{(t)}]_{i,j}=\sum_{k_1=1}^{n} \sum_{k_2=1}^{n} ... \sum_{k_{n-1}=1}^{n} P_{i,k_1}\times P_{k_1,k_2} \times ... \times P_{k_{t-1},j}$\\
+	 all phrase that show the real way from node $i$ to node $j$ is unequal to zero , but other equal to zero .\\\\
+	 The only different between $P^{(t)}_{i,j}$ and $P^{(t)}_{j,i}$ is in first phrase!\\
+	 And the first phrase related to the degree of first node :\\
+	 $\frac{P^{(t)}_{i,j}}{P^{(t)}_{j,i}}=\frac{P_{i,k}}{P_{j,k}}=\frac{\frac{1}{d(i)}}{\frac{1}{d(j)}}=\frac{d(j)}{d(i)}$
+}
+
+\questiontext{Theory Question 41}
+
+\answer{
+	We know that if node $i$ and $j$ are same taste , the probability of going from node $i$ to node $j$ is big enough (than the state of not being same taste) !\\
+	Because when node $i$ and $j$ are same taste , they are in  one clusters of similar tastes , so we have too many ways to go from $i$ to $j$ than situation that $i$ and $j$ are not in  one clusters.\\\\
+	Also we can say $P_{ik}^{(t)}\approx P_{jk}^{(t)}$.\\
+	Because when $i$ and $j$ are in one cluster of similar taste , their number of ways to go node $k$ are approximately same .\\
+	It means that if $k$ is in same cluster of taste with $i$ and $j$ so there is many branch in the cluster and approximately we have same number of ways to go to $k$ , also if $k$ is not in same cluster of taste with $i$ and $j$ , the way to go out from this cluster to go to $k$ is approximately same !\\
+}
+
+\questiontext{Theory Question 42}
+
+\answer{
+First we consider that group of users that have same taste :\\
+$C : {x_1,x_2,x_3,..,x_n}$\\
+Now we sum the probability of going from $x_i$ to $k$ to calculate the desire probability (we know that the probability of each $x_i$ is $\frac{1}{n}$):\\
+\begin{center}
+$P_{Ck}^{(t)}=\frac{1}{n}\sum_{i=1}^{n} P_{x_{i}k}^{(t)}$ 
+\end{center}
+Now for difference of taste we can say :\\
+\begin{center}
+$r_{c_{1}c_{2}}=\sqrt{\sum_{k=1}^{n}\frac{(P_{c_{1}k}^{(t)}-P_{c_{2}k}^{(t)})^2}{d(k)}}$
+\end{center}
+
+}
+
+\questiontext{Theory Question 43}
+
+\answer{
+	For this question , we should present a Criterion to have a best grouping.\\
+	For that we can count the number of branch that go out from group and also count the branch in the group .\\
+	The subtraction of outside branch from inside branch can be a good Criterion.\\
+	For that we present this Criterion :\\
+	\begin{center}
+		$Q=\sum_{s=1}^{m}(\frac{l_s}{L}-(\frac{d_s}{2L})^2)$ 
+	\end{center}
+That m is number of module partition , $l_s$ is the number of  branch inside module s and also $d_s$ is the total degree of the node in module s.\\
+	
+}
+\questiontext{Simulation Question 28}
+
+\answer{
+	
+}
+
+\questiontext{Simulation Question 29}
+
+\answer{
+	
+}
+
+
+
+
+\end{document}

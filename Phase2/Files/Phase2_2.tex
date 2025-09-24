@@ -1,0 +1,488 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Cleese Assignment (For Students)
+% LaTeX Template
+% Version 2.0 (27/5/2018)
+%
+% This template originates from:
+% http://www.LaTeXTemplates.com
+%
+% Author:
+% Vel (vel@LaTeXTemplates.com)
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+\RequirePackage[2020-02-02]{latexrelease}
+\documentclass[11pt]{article}
+\usepackage{float}
+
+\usepackage[printwatermark]{xwatermark}
+\newwatermark[allpages,color=gray!50,angle=45,scale=2.5,xpos=-5,ypos=-5]{Dr.Yasaei}
+
+\input{structure.tex} % Include the file specifying the document structure and custom commands
+
+%----------------------------------------------------------------------------------------
+%	ASSIGNMENT INFORMATION
+%----------------------------------------------------------------------------------------
+
+% Required
+\newcommand{\assignmentQuestionName}{Question} % The word to be used as a prefix to question numbers; example alternatives: Problem, Exercise
+\newcommand{\assignmentClass}{ statistics and probability in engeeniering (Taught by Dr Yasaei)\\Manual (Due on DDD.,\ mmm.\ dd,\ yyyy)} % Course (Lecturer)\\Assignment (Due date)
+\newcommand{\assignmentTitle}{} % Assignment title or name
+\newcommand{\assignmentAuthorName}{Ali soltani \\Seyyed Mohammad Ojagh kazzazi \\Amin Zamani\\Majid Ebrahimi} % Student name\\Student number
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\assignmentSection{Project phase 2 part 2}
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 1
+%----------------------------------------------------------------------------------------
+
+
+\questiontext{theory question 11}
+
+
+%--------------------------------------------------------------------------------------
+\answer{ 
+	As fully discussed in the problems description, the answer is distant friends. To put it simply, when two individuals are too close, their surrounding environment becomes near identical. Which means if one of them know an event happening, the other one knows it too. Or from point of view of interests, when they are both interested in almost every same thing, you can’t find anything new that might be interesting for one of them by surveying interests of the other one.\\
+	In the other hand, if two person share some field of mutual interest, but their interests are not exactly same, you may find a new offer to one of them from interests of the other one. Same goes for news.
+}
+
+
+
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 2
+%----------------------------------------------------------------------------------------
+
+
+\questiontext{theory question 12 }
+
+%-------------------------------------------------------------
+\answer{ 
+	In a graph, triadic closure is likely to develop due to the transitive property. If a person A trusts person B, and person B trusts person C, A will have the basis to trust C. In a social network, strong triadic closure occurs because there is increased opportunity for persons A and C with common neighbor B to meet and therefore create at least weak ties.\\
+	For example, consider a social network contains infinite subjects (e.g. arts, music, movies, politics and sports etc.).\\
+	The probability of two independent individuals (A and B) share a common interest, without studying their activities and personal data, is almost zero. But if A and B both has a mutual friend-C, then we can be assured that both of them $\textbf{at least}$  have a common ground with C, makes the probability of A and B share a common interest, $\frac{1}{Number of C interests}$ which is definitely more than zero.\\\\
+	An interesting point which is not mentioned in the problem but is interesting to discuss is that the more person C has interests, or is popular, the probability of A and B be friends grow thinner. Which is completely logical. If A and B both follow C on a social media and this person has only 4 followers for example, it is more probable that A, B and C are close to each other than when A and B both follow a famous person with millions of followers.
+	Source: science.org and Wikipedia
+	
+}
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 3 
+%----------------------------------------------------------------------------------------
+
+\questiontext{theory question 13}
+
+%-------------------------------------------------------------
+\answer{ 
+	Suppose that for some small probability p, each common friend that two people have gives them an independent probability p of forming a link each day. So if two people have k friends in common, the probability they fail to form a link on any given day is $(1-p)^k$ this is because each common friend fails to cause the link to form with probability (1-p) and these k trials are independent. Since $(1-p)^k$ is the probability the link fails to form on a given day, the probability that it does form is:
+	\begin{center}
+		$P = 1 - (1-p)^k$
+		\end {center}
+		Equation above could be predicted without being extracted completely. We know that the probability must rise with k. So expected values for k=0 is 0 and for $k\rightarrow \infty$  is $P\rightarrow 1$. Also, because of independency of $A_1$ to $A_k$ we expect a semi-power relation with k. So the general form of the equation can be predicted.
+	}
+	
+	
+	%----------------------------------------------------------------------------------------
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\assignmentSection{Project phase 2 part 4}
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 1
+%----------------------------------------------------------------------------------------
+
+
+\questiontext{theory question 16\\
+\begin{figure}[H]
+\centering
+\includegraphics[scale=0.35,angle=0]{Fig/Q16_1.png}
+\caption{step's and graph of the problem} 
+\end{figure}
+}
+
+
+%--------------------------------------------------------------------------------------
+\answer{\begin{center}
+$\Delta Q_{ij} = Q_{after} - Q_{before} = 2Q_{ij} \Longrightarrow \Delta Q_{ij} = \frac{1}{m} \sum _{i,j=1}^n (A_{ij} - \frac{k_i \cdot k_j}{2m} )\delta (i,j) $ \end{center}
+and also we know that (i) : $\Delta Q_{i}^t = max_{j , v_j  \in \ N_i}   \Delta Q_{ij} $ and if $\Delta Q_{i}^t  > 0 $ we should take node i in cluster of node j \\ 
+in first step :\\
+$m = 26$\\ 
+
+node 0 :
+$\left.\begin{tabular}{l}
+$\Delta Q_{02} = \frac{1}{26} ( 1 - \frac{3 \cdot 5}{2 \cdot 26} )  \simeq 0.027$ \\
+$ \Delta Q_{03} = \frac{1}{26} ( 1 - \frac{3 \cdot 2 }{2 \cdot 26} )  \simeq 0.034$ \\
+$ \Delta Q_{05} = \frac{1}{26} ( 1 - \frac{3 \cdot 4}{2 \cdot 26} )  \simeq 0.029$ 
+
+\end{tabular}\right\}$
+$ \quad \begin{tabular}{l}
+ $\Longrightarrow$ by (i) we know $ \Delta Q_{0}^{(1)} = \Delta Q_{03} $ so we take\\ node 0 to cluster of node 3\\\\
+  
+  \end{tabular}$ \\\\
+  
+node 1 :
+$\left.\begin{tabular}{l}
+$\Delta Q_{12} = \frac{1}{26} ( 1 - \frac{3 \cdot 5}{2 \cdot 26} )  \simeq 0.027$ \\
+$ \Delta Q_{14} = \frac{1}{26} ( 1 - \frac{3 \cdot 3 }{2 \cdot 26} )  \simeq 0.031$ \\
+$ \Delta Q_{17} = \frac{1}{26} ( 1 - \frac{3 \cdot 4}{2 \cdot 26} )  \simeq 0.029$ 
+
+\end{tabular}\right\}$
+$ \quad \begin{tabular}{l}
+ $\Longrightarrow$ by (i) we know $ \Delta Q_{1}^{(1)} = \Delta Q_{14} $ so we take\\ node 1 to cluster of node 4\\\\
+  
+  \end{tabular}$ \\\\
+
+  
+  
+node 2 :
+$\left.\begin{tabular}{l}
+$\Delta Q_{20} = \frac{1}{26} ( 1 - \frac{4 \cdot 5}{2 \cdot 26} )  \simeq 0.023$ \\
+$ \Delta Q_{21} = \frac{1}{26} ( 1 - \frac{5 \cdot 5 }{2 \cdot 26} )  \simeq 0.058$ \\
+$ \Delta Q_{24} = \frac{1}{26} ( 1 - \frac{5 \cdot 5}{2 \cdot 26} )  \simeq 0.058$ \\
+$ \Delta Q_{25} = \frac{1}{26} ( 1 - \frac{4 \cdot 5 }{2 \cdot 26} )  \simeq 0.024$ 
+
+
+\end{tabular}\right\}$
+$ \quad \begin{tabular}{l}
+ $\Longrightarrow$ by (i) we know $ \Delta Q_{2}^{(1)} = \Delta Q_{21}  \& \Delta Q_{24} $\\ so we take node 1 to cluster of node 4\\\\
+  
+  \end{tabular}$ \\\\
+
+ 
+  
+ 
+node 3 :
+$\left.\begin{tabular}{l}
+$\Delta Q_{30} = \frac{1}{26} ( 1 - \frac{3 \cdot 5}{2 \cdot 26} )  \simeq 0.034$ \\
+$ \Delta Q_{37} = \frac{1}{26} ( 1 - \frac{3 \cdot 2 }{2 \cdot 26} )  \simeq 0.032$ 
+
+\end{tabular}\right\}$
+$ \quad \begin{tabular}{l}
+ $\Longrightarrow$ by (i) we know $ \Delta Q_{3}^{(1)} = \Delta Q_{30} $ so we take\\ node 3 to cluster of node 0\\\\
+  
+  \end{tabular}$ \\\\
+
+   
+
+node 4 :
+$\left.\begin{tabular}{l}
+$\Delta Q_{41} = \frac{1}{26} ( 1 - \frac{3 \cdot 7}{2 \cdot 26} )  \simeq 0.061$ \\
+$ \Delta Q_{42} = \frac{1}{26} ( 1 - \frac{3 \cdot 7 }{2 \cdot 26} )  \simeq 0.061$ \\
+$ \Delta Q_{4,10} = \frac{1}{26} ( 1 - \frac{3 \cdot 4}{2 \cdot 26} )  \simeq 0.029$ 
+
+\end{tabular}\right\}$
+$ \quad \begin{tabular}{l}
+ $\Longrightarrow$ by (i) we know $ \Delta Q_{4}^{(1)} = \Delta Q_{21}  \& \Delta Q_{24} $\\ so we take node 1 to cluster of node 4\\\\
+  
+  \end{tabular}$ \\\\
+
+
+node 5 :
+$\left.\begin{tabular}{l}
+$\Delta Q_{53} = \frac{1}{26} ( 1 - \frac{4 \cdot 4}{2 \cdot 26} )  \simeq 0.026$ \\
+$ \Delta Q_{52} = \frac{1}{26} ( 1 - \frac{8 \cdot 4 }{2 \cdot 26} )  \simeq 0.015$ \\
+$ \Delta Q_{57} = \frac{1}{26} ( 1 - \frac{4 \cdot 4}{2 \cdot 26} )  \simeq 0.026$ \\
+$ \Delta Q_{5,11} = \frac{1}{26} ( 1 - \frac{4 \cdot 4 }{2 \cdot 26} )  \simeq 0.026$ 
+
+
+\end{tabular}\right\}$
+$ \quad \begin{tabular}{l}
+ $\Longrightarrow$ by (i) we know $ \Delta Q_{5}^{(1)} = \Delta Q_{50} $\\ so we take node 5 to cluster of node 0\\\\
+  
+  \end{tabular}$ \\\\
+
+
+
+
+node 6 :
+$\left.\begin{tabular}{l}
+$\Delta Q_{62} = \frac{1}{26} ( 1 - \frac{3 \cdot 5}{2 \cdot 26} )  \simeq 0.027$ \\
+$ \Delta Q_{67} = \frac{1}{26} ( 1 - \frac{3 \cdot 4 }{2 \cdot 26} )  \simeq 0.029$ \\
+$ \Delta Q_{6,11} = \frac{1}{26} ( 1 - \frac{3 \cdot 4}{2 \cdot 26} )  \simeq 0.029$ 
+
+\end{tabular}\right\}$
+$ \quad \begin{tabular}{l}
+ $\Longrightarrow$ by (i) we know $ \Delta Q_{6}^{(1)} = \Delta Q_{67} $\\ so we take node 6 to cluster of node 7\\\\
+  
+  \end{tabular}$ \\\\
+
+
+(ii) : we can make conclusion from above equations that $ \Delta Q_{i}^{(t)} =   \Delta Q_{ij}$ when $k_j$ is 
+the smallest one between all neighbor's of node i \\
+
+so from now on we calculate $ \Delta Q_{i}^{(t)}$  in this way : \\
+
+ $\Longrightarrow  \Delta Q_{7}^{(1)} = \Delta Q_{73}  \& \Delta Q_{75} $ :  so we take node 7 to cluster of node 3 and 5 \\
+ 
+$\Longrightarrow \Delta Q_{8}^{(1)} = \Delta Q_{8,15}$ :  so we take node 8 to cluster of node 15\\
+
+$\Longrightarrow \Delta Q_{9}^{(1)} = \Delta Q_{9,12}$ :  so we take node 9 to cluster of node 12\\
+
+$\Longrightarrow \Delta Q_{10}^{(1)} = \Delta Q_{10 , 13}$ :  so we take node 10 to cluster of node 13\\
+
+$\Longrightarrow \Delta Q_{11}^{(1)} = \Delta Q_{11 , 6}$ :  so we take node 11 to cluster of node 6\\
+
+$\Longrightarrow \Delta Q_{12}^{(1)} = \Delta Q_{12 , 9}$ :  so we take node 12 to cluster of node 9\\
+
+$\Longrightarrow \Delta Q_{13}^{(1)} = \Delta Q_{13 , 10}$ :  so we take node 13 to cluster of node 10\\
+
+ $\Longrightarrow  \Delta Q_{14}^{(1)} = \Delta Q_{14,9}  \& \Delta Q_{14,12} $ :  so we take node 14 to cluster of node 9 and 12 \\
+
+$\Longrightarrow \Delta Q_{15}^{(1)} = \Delta Q_{15 , 6}$ :  so we take node 15 to cluster of node 6\\
+
+now the first step is over and we have categorized the noeds in 4 cluster.  A : \{0,1,2,4,5\} , B : \{3,6,7\} , C : \{11 , 13 \}  ,  D : \{8,9,10,12,14,15\}
+and covert our gragh in second picture of question\\
+
+
+now we begin step 2 : \\
+To making these cluster into super nodes , we should first calculate self-edge of each super node by this picture :\\
+ 
+ \begin{figure}[H]
+\centering
+\includegraphics[scale=0.25,angle=0]{Fig/Q16_2.png}
+\caption{convert clusters to super nodes} 
+\end{figure} 
+
+
+therefore : 
+self-edge of super node A = 12\\
+self-edge of super node B = 4\\
+self-edge of super node C = 2\\
+self-edge of super node D = 16\\
+
+the second step is over.next we repeat this step's for the obtained graph.\\
+
+ \begin{figure}[H]
+\centering
+\includegraphics[scale=0.5,angle=0]{Fig/Q16_3.png}
+\caption{new gragh} 
+\end{figure} 
+
+
+step one (m = 56)  : \\
+
+node A :
+$\left.\begin{tabular}{l}
+$\Delta Q_{AB} = \frac{1}{56} ( 4 - \frac{18 \cdot 9}{2 \cdot 56} )  \simeq 0.046$ \\
+$ \Delta Q_{AC} = \frac{1}{56} ( 1 - \frac{18 \cdot 7 }{2 \cdot 56} )  \simeq -0.002$ \\
+$ \Delta Q_{AD} = \frac{1}{56} ( 1 - \frac{18 \cdot 20}{2 \cdot 56} )  \simeq -0.039$ 
+
+\end{tabular}\right\}$
+$ \quad \begin{tabular}{l}
+ $\Longrightarrow$ by (i) we know $ \Delta Q_{A}^{(2)} = \Delta Q_{AB} $ \\so we take node A to cluster of node B\\\\
+  
+  \end{tabular}$ \\\\
+
+
+node B :
+$\left.\begin{tabular}{l}
+$\Delta Q_{BA} = \frac{1}{56} ( 4 - \frac{18 \cdot 9}{2 \cdot 56} )  \simeq 0.046$ \\
+$ \Delta Q_{ BC} = \frac{1}{56} ( 1 - \frac{9 \cdot 7 }{2 \cdot 56} )  \simeq 0.007$ 
+
+\end{tabular}\right\}$
+$ \quad \begin{tabular}{l}
+ $\Longrightarrow$ by (i) we know $ \Delta Q_{B}^{(2)} = \Delta Q_{BA} $ \\so we take node B to cluster of node A\\\\
+  
+  \end{tabular}$ \\\\
+  
+ 
+ node C :
+$\left.\begin{tabular}{l}
+$\Delta Q_{CA} = \frac{1}{56} ( 1 - \frac{7 \cdot 18}{2 \cdot 56} )  \simeq -0.002$ \\
+$ \Delta Q_{CB} = \frac{1}{56} ( 1 - \frac{7 \cdot 9 }{2 \cdot 56} )  \simeq 0.007$ \\
+$ \Delta Q_{CD} = \frac{1}{56} ( 3 - \frac{7 \cdot 20}{2 \cdot 56} )  \simeq 0.031$ 
+
+\end{tabular}\right\}$
+$ \quad \begin{tabular}{l}
+ $\Longrightarrow$ by (i) we know $ \Delta Q_{C}^{(2)} = \Delta Q_{CD} $ \\so we take node C to cluster of node D\\\\
+  
+  \end{tabular}$ \\\\
+
+  
+  node D :
+$\left.\begin{tabular}{l}
+$\Delta Q_{DA} = \frac{1}{56} ( 1 - \frac{20 \cdot 18}{2 \cdot 56} )  \simeq -0.039$ \\
+$ \Delta Q_{ DC} = \frac{1}{56} ( 3 - \frac{20 \cdot 7 }{2 \cdot 56} )  \simeq 0.031$ 
+
+\end{tabular}\right\}$
+$ \quad \begin{tabular}{l}
+ $\Longrightarrow$ by (i) we know $ \Delta Q_{D}^{(2)} = \Delta Q_{DC} $ \\so we take node D to cluster of node C\\\\
+  
+  \end{tabular}$ \\\\
+  
+step one is over and we have two clusters : E : \{A,B\} , F : \{C,D\}  , therefore : \\
+self-edge of super node E = 26\\
+self-edge of super node D = 24\\
+
+
+ \begin{figure}[H]
+\centering
+\includegraphics[scale=0.5,angle=0]{Fig/Q16_4.png}
+\caption{final gragh} 
+\end{figure} 
+
+And we see that the obtained graph is the same as the question .
+ 
+
+}
+
+
+
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 2
+%----------------------------------------------------------------------------------------
+
+
+\questiontext{theory question 17 }
+
+%-------------------------------------------------------------
+\answer{
+each element of matrix A show weighted of edge between two people.\\
+by this definition we can conclude that the higher $A_{ij}$ is ,the higher the probability of having same taste in movies.
+and by definition of Q we can see that by increasing the value of Q It happens.and also by decreasing the value of Q , we can see that $A_{ij}$ remains constant or decreases .so this is not a optimal case for us.\\
+$ Q_{ij} = \frac{1}{2m} \sum _{i,j=1}^n (A_{ij} - \frac{k_i \cdot k_j}{2m} )\delta (i,j) $\\
+}
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 3 
+ %----------------------------------------------------------------------------------------
+
+\questiontext{theory question 18}
+
+%-------------------------------------------------------------
+\answer{
+according to : $ Q_{ij} = \frac{1}{2m} \sum _{i,j=1}^n (A_{ij} - \frac{k_i \cdot k_j}{2m} )\delta (i,j) $\\
+we can conclude : 
+\begin{center}
+$ \Delta Q_{ij} = Q_{final} - Q_{initial} = \frac{1}{m} (A_{ij} - \frac{k_i \cdot k_j}{2m} )\delta (i,j) =  \frac{1}{m} (A_{ij} - \frac{k_i \cdot k_j}{2m} ) $
+\end{center}
+
+on the other hand : $ A_{ij} = k_{i,in}  , k_j = \sum_{tot} $
+
+$\Rightarrow  A_{ij} - \frac{k_i \cdot k_j}{2m}  =  k_{i,in}  - \frac{k_i \cdot \sum_{tot}}{2m}$
+$ \rightarrow   \Delta Q_{ij} = ( \frac{2k_{i,in}}{m} - \frac{k_i \cdot \sum_{tot}}{2m^2})$\\
+If we simplify the required expression , we can see that : \\
+$  \frac{2k_{i,in}}{m} - \frac{k_i \cdot \sum_{tot}}{2m^2} = \left [ \frac{\sum_{in} + k_{i,in}}{2m} - \frac{(\sum_{tot} + k_i)^2}{4m^2} \right ]  
+- \left [  \frac{\sum_{in}}{2m}  - (\frac{\sum_{tot}}{2m})^2 - ( \frac{k_i}{2m})^2  \right ] $\\
+$\Rightarrow \Delta Q_{ij} =   \left [ \frac{\sum_{in} + k_{i,in}}{2m} - \frac{(\sum_{tot} + k_i)^2}{4m^2} \right ]  
+- \left [  \frac{\sum_{in}}{2m}  - (\frac{\sum_{tot}}{2m})^2 - ( \frac{k_i}{2m})^2  \right ] $\\
+
+
+
+
+}
+
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\assignmentSection{simulations}
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 4
+%----------------------------------------------------------------------------------------
+
+\questiontext{simulation question 7}
+
+%-------------------------------------------------------------
+\answer{
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.5,angle=0]{Fig/1.png}
+	\caption{Main gragh} 
+\end{figure} 
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.5,angle=0]{Fig/2.png}
+	\caption{First stage} 
+\end{figure} 
+\begin{figure}[H]
+	\centering
+	\includegraphics[scale=0.5,angle=0]{Fig/3.png}
+	\caption{Another stage} 
+\end{figure} 
+
+}
+
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 5
+%----------------------------------------------------------------------------------------
+
+\questiontext{simulation question 8}
+
+%-------------------------------------------------------------
+\answer{
+
+}
+
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 6
+%----------------------------------------------------------------------------------------
+
+\questiontext{simulation question 9}
+
+%-------------------------------------------------------------
+\answer{\begin{center}
+
+\end{center}}
+
+
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 7
+%----------------------------------------------------------------------------------------
+
+\questiontext{simulation question 10}
+
+%-------------------------------------------------------------
+\answer{
+	As it happened in theory question section 16, during the steps, considering the edge between vertices 11 and 10, we finally reached a state where:\\
+	In this case, whether vertex 6 belongs to the green cluster or whether it belongs to the red cluster, in both cases, the value of Q is the same, so a semi-stable equilibrium state has been established for vertex 6, but if we check each of these two states, the remaining vertices They are not unstable to move towards the final equilibrium state Q, so vertex 6 will oscillate on its current state and it can exist in both clusters.\\
+	Here was a simple case of this issue, we could have more than one unstable vertex that eventually found an oscillatory state and the Louvain algorithm observed the change of semi-stable vertices.\\
+	It continues the algorithm and in order not to continue this algorithm indefinitely and not to run into problems, it should stop and give output after repeating the algorithm several times. But there is another state, the other state is when we have a semi-stable vertex that does not determine the final behavior, in both or more semi-stable states that that vertex has, we must come and check the balance of the remaining vertices if In one state, the remaining vertices become unstable and there is a possibility of change, the algorithm should choose that state that increases the stability of the remaining vertices in this state, and makes the clustering more correct, for example, in the process of solving the question Theory 16.\\
+	In this case, we have reached a semi-stable equilibrium, all vertices are stable and two vertices 7 and 0 are semi-stable, so we change the state of one of them - for example 0 - and move it to the blue cluster to make the rest of the vertices unstable. is created and I start to continue the algorithm until I reach a stable equilibrium point for Q where I can no longer increase it and as a result the clustering is done correctly.
+}
+
+
+%----------------------------------------------------------------------------------------
+%	QUESTION 8
+%----------------------------------------------------------------------------------------
+
+
+%----------------------------------------------------------------------------------------
+
+\end{document}
